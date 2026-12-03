@@ -1,2 +1,2 @@
 # streetplanner
-This is the planner for my FHV-project
+This is the planner for my FHV-programming-project
