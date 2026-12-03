@@ -7,3 +7,7 @@ Schwierigkeiten die es in diesem Algorithmus geben wird sind unter anderem:
 
 - maximale Paket-Kapazität im Postauto. (Gewicht und Größe der Pakete lasse ich bei diesem Projekt komplett weg)
 - Menge an Paketen die im Postlager sind und zugestellt werden sollten.
+- Entfernung bzw. Weg vom Postlager zu den Häusern (ggf. mit Hindernissen/Blockaden)
+- Zeit für die gesamte Zustellung der Pakete
+- Anzahl an Paketen für x Häuser
+- Ladung der Pakete in das Postauto (damit so effizient wie möglich zugestellt wird.
