@@ -1,2 +1,9 @@
-# streetplanner
-This is the planner for my FHV-programming-project
+# streetplaner
+
+Dies ist der Planer für mein FHV Programmier-Projekt in C.
+Prinzipiell geht es in meinem Projekt um die optimierte Routenplanung.
+Ich beziehe mich hier auf die Paktzustellung mit Routen-Optimierung. Mein Plan ist es, eine gewisse Anzahl an Paketen von einem Postlager in einem Postauto an beliebige Häuser zu liefern. Dies soll in einer angegebenen Zeit passieren. 
+Schwierigkeiten die es in diesem Algorithmus geben wird sind unter anderem: 
+
+- maximale Paket-Kapazität im Postauto. (Gewicht und Größe der Pakete lasse ich bei diesem Projekt komplett weg)
+- Menge an Paketen die im Postlager sind und zugestellt werden sollten.
