@@ -24,14 +24,18 @@ Diese Fakten habe ich mir hier zusammen geschrieben und werde so Schritt für Sc
 Ziel ist es alle Pakete vom Postlager mit dem Postauto an die Häuser zu liefern, welche Pakete erhalten und dabei die effizienteste Route zu ermitteln.
 
  Eingabe-Werte sind:
--  Pakete für Häuser (A-E)
-- Pakete im Postlager
-- Pakete welche in das Postauto passen
-- Die Häuser sind als Koordinaten angegeben (x,y)
+- Koordinaten der Häuser (A-E)
+- Koordinaten des Postlagers
+- Anzahl an Paketen für Häuser (A-E)
+- Anzahl Pakete im Postlager (Alle Pakete für A-E summiert)
+- Max. Kapazität im Postauto (Wert in vergleich zu Pakete die geliefert werden sollten)
 
-  Ausgabe-Werte:
+
+  Ausgabe-Werte:  
   - Gelieferte Pakete an Häuser
-  - Menge der Pakete im Postlager
+  - Rest-Menge an Paketen im Postlager
+  - Rest-Menge an Paketen im Postauto
   - Zeit (Züge) die benötigt wurden für die Lieferungen
+    
 
 
