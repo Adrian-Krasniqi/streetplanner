@@ -1,0 +1,3 @@
+C:/Users/Adrian Krasniqi/source/repos/Adrian-Krasniqi/streetplanner/out/build/x64-debug/CMakeFiles/streetplaner.dir
+C:/Users/Adrian Krasniqi/source/repos/Adrian-Krasniqi/streetplanner/out/build/x64-debug/CMakeFiles/edit_cache.dir
+C:/Users/Adrian Krasniqi/source/repos/Adrian-Krasniqi/streetplanner/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
