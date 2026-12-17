@@ -35,7 +35,7 @@ Ziel ist es alle Pakete vom Postlager mit dem Postauto an die Häuser zu liefern
   - Gelieferte Pakete an Häuser
   - Rest-Menge an Paketen im Postlager
   - Rest-Menge an Paketen im Postauto
-  - Zeit (Züge) die benötigt wurden für die Lieferungen
+  - Züge die benötigt wurden für die Lieferungen
     
 
 
