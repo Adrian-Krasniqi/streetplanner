@@ -1,15 +1,3 @@
-// ==========================================
-// PROJEKT: streetplaner
-// ZIEL: Alle Pakete vom Postlager effizient (wenigste Züge) an Häuser (A-E) liefern
-// ==========================================
-
-
-#include <stdio.h>
-#include <stdlib.h>
-
-
-// 1. GRUNDSTRUKTUREN DEFINIEREN
-// (Postlager, Häuser A-E, Postauto, Wegenetz/Straßen)
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -17,32 +5,55 @@
 // 1. GRUNDSTRUKTUREN DEFINIEREN
 // ==========================================
 
+// Auf deiner Karte gibt es 8 rote Verbindungspunkte:
+// 0 = Postlager
+// 1 = Haus A
+// 2 = Haus B
+// 3 = Haus C
+// 4 = Haus D
+// 5 = Haus E
+// 6 = Kreuzung unten (unterhalb von C)
+// 7 = Kreuzung rechts (Ende der Einbahnstraße von C)
 #define ANZAHL_PUNKTE 8
 
+// Bauplan für einen Ort auf der Karte (Lager, Haus oder Kreuzung)
 typedef struct {
-    int x;
-    int y;
-    int pakete;
-    int geliefert;
+    int x;               // X-Koordinate
+    int y;               // Y-Koordinate
+    int pakete;          // Benötigte Pakete (bei Lager & Kreuzungen = 0)
+    int geliefert;       // Bereits gelieferte Pakete (startet bei 0)
 } Punkt;
 
+// Bauplan für das Postauto
 typedef struct {
-    int aktuelle_pos;
-    int max_kapazitaet;
-    int aktuelle_ladung;
+    int aktuelle_pos;    // Aktueller Standort (Index 0 bis 7, startet bei 0 = Lager)
+    int max_kapazitaet;  // Maximale Paket-Kapazität im Auto
+    int aktuelle_ladung; // Momentan geladene Pakete
 } Postauto;
 
 int main(void) {
-    Punkt karte[ANZAHL_PUNKTE];
-    Postauto auto1;
+    // Array für alle 8 Orte auf der Karte
+    Punkt karte[ANZAHL_PUNKTE] = { 0 };
+
+    // Das Postauto anlegen
+    Postauto auto1 = { 0, 0, 0 };
+
+    // 2D-Array für die Straßenverbindungen (speichert Züge von Punkt i nach Punkt j)
+    // 0 = keine direkte Straße vorhanden (wichtig für deine Einbahnstraße!)
     int strassen[ANZAHL_PUNKTE][ANZAHL_PUNKTE] = { 0 };
 
-    // Kleiner Testwert zum Prüfen
-    auto1.max_kapazitaet = 10;
-    karte[0].x = 0;
-    karte[0].y = 0;
+    // ==========================================
+    // 2. STARTWERTE & EINGABEN ERFASSEN
+    // ==========================================
+    // (Hier machst du selbst weiter: Koordinaten, Pakete pro Haus, Auto-Kapazität, Straßennetz)
 
-    printf("streetplaner gestartet! Auto-Kapazitaet: %d\n", auto1.max_kapazitaet);
+    // ==========================================
+    // 3. BELADUNG & ROUTEN-ALGORITHMUS
+    // ==========================================
+
+    // ==========================================
+    // 4. ERGEBNISSE AUSGEBEN
+    // ==========================================
 
     return 0;
 }
