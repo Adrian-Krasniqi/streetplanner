@@ -3,8 +3,8 @@
 Dies ist der Planer für mein FHV Programmier-Projekt in C.
 
 Prinzipiell geht es in meinem Projekt um die optimierte Routenplanung.
-Ich beziehe mich hier auf die Paktzustellung mit Routen-Optimierung. Mein Plan ist es, eine gewisse Anzahl an Paketen von einem Postlager in einem Postauto an beliebige Häuser zu liefern. Dies soll in einer angegebenen Zeit passieren. 
-Schwierigkeiten die es in diesem Algorithmus geben wird sind unter anderem: 
+Ich beziehe mich hier auf die Paktzustellung mit Routen-Optimierung. Mein Plan ist es, eine gewisse Anzahl an Paketen von einem Postlager in einem Postauto an beliebige Häuser zu liefern und dabei die effizienteste Route finden.
+Faktoren die es in diesem Algorithmus geben wird sind unter anderem: 
 
 - maximale Paket-Kapazität im Postauto. (Gewicht und Größe der Pakete lasse ich bei diesem Projekt komplett weg)
 - Menge an Paketen die im Postlager sind und zugestellt werden sollten.
@@ -12,7 +12,7 @@ Schwierigkeiten die es in diesem Algorithmus geben wird sind unter anderem:
 
 - Ladung der Pakete in das Postauto (damit so effizient wie möglich zugestellt wird).
 - Die Geschwindigkeit des Postautos, Straßenverhältnisse und ähnliches werden auch weggelassen.
-- Statt Zeit gibt es Züge die benötigt werden für die Lieferungen.
+- Statt Zeit werden während den Zustellungen Züge gezählt, die das Postauto benötigt.
 
 
 Diese Faktoren müssen beachtet werden, damit der Algorithmus funktionieren kann.
