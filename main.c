@@ -4,7 +4,7 @@
 // ==========================================
 // PROJEKT: streetplaner
 // ZIEL: Alle Pakete vom Postlager effizient (wenigste Züge) an Häuser (A-E) liefern
-//       Regel: Keine Teillieferungen (jedes Haus bekommt alle Pakete auf einmal)
+//       Regel: es werden keine Teillieferungen gemacht, sondern jedes Haus bekommt bei Lieferung alle Pakete auf einmal.
 // ==========================================
 
 // ==========================================
@@ -36,7 +36,7 @@ typedef struct {
     int y;               // Y-Koordinate
     int pakete;          // Benötigte Pakete (bei Lager & Kreuzung = 0)
     int geliefert;       // Bereits gelieferte Pakete (startet bei 0)
-} Punkt;
+} Punkt_t;
 
 // Bauplan für das Postauto
 typedef struct {
@@ -44,7 +44,7 @@ typedef struct {
     int max_kapazitaet;  // Maximale Paket-Kapazität im Auto
     int aktuelle_ladung; // Momentan geladene Pakete
     int zuege_gesamt;    // Bisher benötigte Züge (startet bei 0)
-} Postauto;
+} Postauto_t;
 
 // Bauplan für einen einzelnen Ablauf-Schritt (für Ausgabe & grafische HTML-Seite)
 typedef struct {
@@ -55,7 +55,7 @@ typedef struct {
     int zuege_aktuell;   // Gesamtzüge nach diesem Schritt
     int lager_rest;      // Restpakete im Lager nach diesem Schritt
     int auto_ladung;     // Pakete im Auto nach diesem Schritt
-} Schritt;
+} Schritt_t;
 
 // Einfache Hilfsfunktion statt abs(): macht aus einer negativen Zahl eine positive
 int betrag(int zahl) {
@@ -66,12 +66,12 @@ int betrag(int zahl) {
 }
 
 // Berechnet die Züge zwischen zwei direkt verbundenen Punkten
-int berechne_zuege(Punkt a, Punkt b) {
+int berechne_zuege(Punkt_t a, Punkt_t b) {
     return betrag(a.x - b.x) + betrag(a.y - b.y);
 }
 
 // Verbindet zwei Punkte in beide Richtungen (normale Straße, keine Einbahn)
-void verbinde_beide(int strassen[ANZAHL_PUNKTE][ANZAHL_PUNKTE], Punkt karte[], int a, int b) {
+void verbinde_beide(int strassen[ANZAHL_PUNKTE][ANZAHL_PUNKTE], Punkt_t karte[], int a, int b) {
     int z = berechne_zuege(karte[a], karte[b]);
     strassen[a][b] = z;
     strassen[b][a] = z;
@@ -79,10 +79,10 @@ void verbinde_beide(int strassen[ANZAHL_PUNKTE][ANZAHL_PUNKTE], Punkt karte[], i
 
 int main(void) {
     // Array für alle 7 Orte auf der Karte
-    Punkt karte[ANZAHL_PUNKTE] = { 0 };
+    Punkt_t karte[ANZAHL_PUNKTE] = { 0 };
 
     // Das Postauto anlegen (Position 0, Kapazität 0, Ladung 0, Züge 0)
-    Postauto auto1 = { 0, 0, 0, 0 };
+    Postauto_t auto1 = { 0, 0, 0, 0 };
 
     // Paketbestand im Postlager (Summe aller Pakete für A-E)
     int lager_pakete = 0;
@@ -95,14 +95,47 @@ int main(void) {
     int naechster[ANZAHL_PUNKTE][ANZAHL_PUNKTE] = { 0 };
 
     // Protokoll für alle Abläufe
-    Schritt protokoll[MAX_SCHRITTE] = { 0 };
+    Schritt_t protokoll[MAX_SCHRITTE] = { 0 };
     int anzahl_schritte = 0;
 
     // ==========================================
     // 2. STARTWERTE & EINGABEN ERFASSEN
     // ==========================================
     // (Koordinaten, Pakete pro Haus, Summe im Lager, max. Auto-Kapazität, Straßennetz)
+    
+    //2.1 Koordinaten für die 7 Punkte erfassen:
+    // 0 = Lager, 1 = A, 2 = B, 3 = C, 4 = d, 5 = E, 6 = Kreuzung
+    char* namen[ANZAHL_PUNKTE] = {
+        "Postlager", "Haus A", "Haus B", "Haus C", "Haus D", "Haus E","Kreuzung"
+    };
+    printf("---Koordinaten eingeben (x y) ---\n");
+    for (int i = 0; i < ANZAHL_PUNKTE; i++) {
+        printf("%s (x y): ", namen[i]);
+        scanf("%d %d", &karte[i].x, &karte[i].y);
+    }
 
+    //2.2 Alle Strassen zuerst auf Unendlich setzen (Abstand zu sich selbst = 0)
+    for (int i = 0; i < ANZAHL_PUNKTE; i++) {
+        for (int j = 0; j < ANZAHL_PUNKTE; j++) {
+            if (i == j) {
+                strassen[i][j] = 0;
+            }
+            else {
+                strassen[i][j] = UNENDLICH;
+            }
+        }
+    }
+    //2.3 Die festen Strassenverbindungen eintragen (in beide Richtungen)
+    verbinde_beide(strassen, karte, 1, 0); //Haus A <-> Postlager
+    verbinde_beide(strassen, karte, 0, 2); //Postlager <-> Haus B
+    verbinde_beide(strassen, karte, 1, 3); //Haus A <-> Haus C
+    verbinde_beide(strassen, karte, 2, 4); //Haus B <-> Haus D
+    verbinde_beide(strassen, karte, 3, 6); //Haus C <-> Kreuzung unten
+    verbinde_beide(strassen, karte, 6, 4); //Krezung unten <-> Haus D
+    verbinde_beide(strassen, karte, 6, 5); //Krezung unten <-> Haus E
+
+    //2.4 Maximale Kapazität des Postautos abfragen
+    
     // ==========================================
     // 3. BELADUNG & ROUTEN-ALGORITHMUS
     // ==========================================
